@@ -232,11 +232,18 @@ async function initDB() {
         await conn.query("UPDATE destinations SET imagen_url = '/api/photo/tokio' WHERE nombre LIKE '%Tokio%'");
 
         // Columnas para estado de pago, comprobante SPEI y fecha de cierre del viaje
-        await conn.query("ALTER TABLE bookings ADD COLUMN IF NOT EXISTS estado_pago ENUM('PAGADO', 'PENDIENTE_PAGO', 'RECHAZADO') DEFAULT 'PAGADO'");
-        await conn.query("ALTER TABLE bookings ADD COLUMN IF NOT EXISTS comprobante_url LONGTEXT DEFAULT NULL");
-        await conn.query("ALTER TABLE bookings ADD COLUMN IF NOT EXISTS fecha_regreso VARCHAR(20) DEFAULT NULL");
-        await conn.query("ALTER TABLE destinations ADD COLUMN IF NOT EXISTS fecha_inicio VARCHAR(20) DEFAULT NULL");
-        await conn.query("ALTER TABLE destinations ADD COLUMN IF NOT EXISTS fecha_cierre VARCHAR(20) DEFAULT NULL");
+             const alters = [
+         "ALTER TABLE users MODIFY COLUMN rol ENUM('cliente', 'empleado', 'admin') DEFAULT 'cliente'",
+         "ALTER TABLE destinations MODIFY COLUMN imagen_url LONGTEXT NOT NULL",
+         "ALTER TABLE bookings ADD COLUMN estado_pago ENUM('PAGADO', 'PENDIENTE_PAGO', 'RECHAZADO') DEFAULT 'PAGADO'",
+         "ALTER TABLE bookings ADD COLUMN comprobante_url LONGTEXT DEFAULT NULL",
+         "ALTER TABLE bookings ADD COLUMN fecha_regreso VARCHAR(20) DEFAULT NULL",
+         "ALTER TABLE destinations ADD COLUMN fecha_inicio VARCHAR(20) DEFAULT NULL",
+         "ALTER TABLE destinations ADD COLUMN fecha_cierre VARCHAR(20) DEFAULT NULL"
+     ];
+     for (const sql of alters) {
+         try { await conn.query(sql); } catch (e) {}
+     }
 
         await conn.query("UPDATE destinations SET fecha_inicio = '2026-12-15', fecha_cierre = '2026-12-19' WHERE fecha_inicio IS NULL OR fecha_inicio = ''");
 
