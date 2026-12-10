@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage | Agencia de Viajes Inteligente</title>
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <script src="https://unpkg.com"></script>
+    <link rel="stylesheet" href="https://jsdelivr.net" />
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --accent: #0ea5e9;
+            --dark: #0f172a;
+            --bg: #f1f5f9;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: #1e293b;
+            padding-bottom: 75px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1e3a8a);
+            color: white;
+            padding: 14px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-wrap {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .desktop-menu {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .desktop-menu button {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .desktop-menu button.active,
+        .desktop-menu button:hover {
+            background: var(--accent);
+        }
+
+        .user-pill {
+            background: #0284c7;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 18px auto;
+            padding: 0 16px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f4c81, #0284c7);
+            color: white;
+            padding: 24px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            background: white;
+            outline: none;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            background: #cbd5e1;
+        }
+
+        .card-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-rating {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-outline {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 680px;
+            border-radius: 20px;
+            padding: 20px;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        #panorama-viewer {
+            width: 100%;
+            height: 340px;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        #map-viewer {
+            width: 100%;
+            height: 320px;
+            border-radius: 14px;
+            z-index: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-fab {
+            position: fixed;
+            bottom: 75px;
+            right: 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 50;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 140px;
+            right: 18px;
+            width: 330px;
+            max-width: 90vw;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            z-index: 55;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+
+        .chat-messages {
+            height: 240px;
+            overflow-y: auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            background: #f8fafc;
+        }
+
+        .msg-bot {
+            background: #e0f2fe;
+            color: #0f172a;
+            padding: 9px 12px;
+            border-radius: 12px 12px 12px 2px;
+            align-self: flex-start;
+            max-width: 85%;
+        }
+
+        .msg-user {
+            background: var(--primary);
+            color: white;
+            padding: 9px 12px;
+            border-radius: 12px 12px 2px 12px;
+            align-self: flex-end;
+            max-width: 85%;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #cbd5e1;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 45;
+        }
+
+        .mobile-nav button {
+            background: none;
+            border: none;
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .mobile-nav button.active {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .desktop-menu {
+                display: none;
+            }
+
+            .mobile-nav {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <div class="brand">✈️ Voyage<span></span></div>
+                    <div class="desktop-menu">
+                        <button onclick="switchTab('catalogo')" id="dnav-catalogo" class="active">🌍 Destinos</button>
+                        <button onclick="switchTab('ia')" id="dnav-ia">🤖 IA y Simulador</button>
+                        <button onclick="switchTab('comparador')" id="dnav-comparador">⚖️ Comparador</button>
+                        <button onclick="switchTab('viajes')" id="dnav-viajes">🎟️ Mis Viajes</button>
+                        <button onclick="switchTab('admin')" id="dnav-admin" class="hidden">🛠️ Operaciones</button>
+                        <button onclick="switchTab('encurso')" id="dnav-encurso" class="hidden">✈️ Viajes en Curso</button>
+                        <button onclick="switchTab('autorizaciones')" id="dnav-autorizaciones" class="hidden">✅ Autorizaciones</button>
+                        <button onclick="switchTab('finanzas')" id="dnav-finanzas" class="hidden">📈 Finanzas</button>
+                    </div>
+
+            <div id="user-pill" class="user-pill" onclick="switchTab('cuenta')">Iniciar Sesión</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="tab-catalogo">
+            <div class="hero">
+                <h2>Explora Destinos Nacionales e Internacionales</h2>
+                <p style="font-size:13px; opacity:0.9; margin-top:4px;">Recorridos virtuales 360°, mapas interactivos,
+                    paquetes todo incluido y cupones activos.</p>
+                <div class="filters">
+                    <input type="text" id="f-search" placeholder="🔍 Buscar destino o país..."
+                        oninput="loadDestinations()">
+                    <select id="f-tipo" onchange="loadDestinations()">
+                        <option value="">Todos (Nacional / Internacional)</option>
+                        <option value="Nacional">Nacional (México)</option>
+                        <option value="Internacional">Internacional</option>
+                    </select>
+                    <select id="f-cat" onchange="loadDestinations()">
+                        <option value="">Todas las categorías</option>
+                        <option value="Playa">Playa</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Romántico">Romántico</option>
+                        <option value="Aventura">Aventura</option>
+                    </select>
+                </div>
+                <div id="promos-banner"
+                    style="margin-top:12px; font-size:12px; background:rgba(255,255,255,0.15); padding:8px 12px; border-radius:10px;">
+                </div>
+            </div>
+            <div id="destinations-grid" class="grid-cards"></div>
+        </section>
+
+        <section id="tab-ia" class="hidden">
+            <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+                <div class="card" style="padding:20px;">
+                    <h3 style="color:var(--primary); margin-bottom:10px;">🤖 Recomendador Inteligente de Viajes</h3>
+                    <div style="display:grid; gap:10px;">
+                        <label style="font-size:12px; font-weight:700;">Presupuesto Total (MXN)</label>
+                        <input type="number" id="rec-presupuesto" value="25000" min="1000">
+                        <label style="font-size:12px; font-weight:700;">Tipo de Viaje</label>
+                        <select id="rec-categoria">
+                            <option value="Playa">Playa y Descanso</option>
+                            <option value="Cultural">Cultural y Gastronómico</option>
+                            <option value="Romántico">Romántico</option>
+                            <option value="Aventura">Aventura y Tecnología</option>
+                        </select>
+                        <label style="font-size:12px; font-weight:700;">Número de Viajeros</label>
+                        <input type="number" id="rec-viajeros" value="2" min="1">
+                        <button class="btn btn-primary" onclick="runRecommender()">Analizar y Recomendar</button>
+                    </div>
+                    <div id="rec-results" style="margin-top:16px; display:grid; gap:10px;"></div>
+                </div>
+
+                <div class="card" style="padding:20px;">
+                    <h3 style="color:var(--primary); margin-bottom:10px;">🧮 Simulador de Presupuesto Personalizado</h3>
+                    <div style="display:grid; gap:10px;">
+                        <label style="font-size:12px; font-weight:700;">Destino Base</label>
+                        <select id="sim-destino" onchange="calcSimulator()"></select>
+                        <label style="font-size:12px; font-weight:700;">Días de Estancia: <span
+                                id="sim-dias-lbl">4</span> días</label>
+                        <input type="range" id="sim-dias" min="2" max="15" value="4" oninput="calcSimulator()">
+                        <label style="font-size:12px; font-weight:700;">Viajeros</label>
+                        <input type="number" id="sim-viajeros" value="2" min="1" oninput="calcSimulator()">
+                        <label style="font-size:12px; font-weight:700;">Nivel de Hospedaje</label>
+                        <select id="sim-hotel" onchange="calcSimulator()">
+                            <option value="1">Estándar 3★ (Incluido)</option>
+                            <option value="1.25">Ejecutivo 4★ (+25%)</option>
+                            <option value="1.6">Gran Turismo 5★ Todo Incluido (+60%)</option>
+                        </select>
+                        <label style="font-size:12px; font-weight:700;">Transporte</label>
+                        <select id="sim-transporte" onchange="calcSimulator()">
+                            <option value="0">Autobús Ejecutivo / Terrestre ($0 extra)</option>
+                            <option value="3500">Vuelo Redondo Turista (+$3,500/persona)</option>
+                            <option value="8500">Vuelo Primera Clase (+$8,500/persona)</option>
+                        </select>
+                    </div>
+                    <div
+                        style="background:#e0f2fe; padding:16px; border-radius:14px; margin-top:16px; text-align:center;">
+                        <span style="font-size:12px; color:#0369a1; font-weight:700;">COSTO TOTAL ESTIMADO</span>
+                        <div id="sim-total" style="font-size:28px; font-weight:800; color:var(--primary);">$0.00 MXN
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+            <section id="tab-comparador" class="hidden">
+                <div class="card" style="padding:20px;">
+                    <h3 style="color:var(--primary); margin-bottom:12px;">⚖️ Comparador Inteligente de Destinos</h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">
+                        <select id="comp-1" onchange="renderComparator()"></select>
+                        <select id="comp-2" onchange="renderComparator()"></select>
+                    </div>
+                    <div style="overflow-x:auto;" id="comp-table"></div>
+                </div>
+            </section>
+            
+            <section id="tab-viajes" class="hidden">
+                <h2 style="margin-bottom:14px; color:var(--primary);">🎟️ Mis Reservaciones e Itinerarios Digitales</h2>
+                <div id="bookings-list" class="grid-cards"></div>
+            </section>
+            
+            <section id="tab-cuenta" class="hidden">
+                <div id="auth-box" class="card" style="max-width:440px; margin:auto; padding:24px;">
+                    <div style="display:flex; gap:8px; margin-bottom:16px;">
+                        <button class="btn btn-primary" style="flex:1;" onclick="toggleAuth('login')">Iniciar Sesión</button>
+                        <button class="btn btn-outline" style="flex:1;" onclick="toggleAuth('register')">Registrarse</button>
+                    </div>
+                    <form id="login-form" autocomplete="off" style="display:grid; gap:10px;">
+                        <input type="email" id="l-email" placeholder="Correo (Admin: admin@agencia.com)" required>
+                        <input type="password" id="l-pass" placeholder="Contraseña (Admin: admin123)" required>
+                        <button type="submit" class="btn btn-primary">Entrar</button>
+                    </form>
+                    <form id="register-form" class="hidden" autocomplete="off" style="display:grid; gap:10px;">
+                        <input type="text" id="r-nombre" placeholder="Nombre completo" required>
+                        <input type="email" id="r-email" placeholder="Correo electrónico" required>
+                        <input type="text" id="r-tel" placeholder="Teléfono móvil">
+                        <select id="r-pref">
+                            <option value="Playa">Preferencia: Playa</option>
+                            <option value="Cultural">Preferencia: Cultural</option>
+                            <option value="Aventura">Preferencia: Aventura</option>
+                        </select>
+                        <input type="password" id="r-pass" placeholder="Contraseña segura" required>
+                        <button type="submit" class="btn btn-accent">Crear Cuenta</button>
+                    </form>
+                </div>
+            
+                <div id="profile-box" class="hidden grid-cards"
+                    style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <div class="card" style="padding:20px;">
+                        <h3 style="color:var(--primary); margin-bottom:12px;">👤 Gestión de Perfil del Cliente (RF-01)</h3>
+                        <div style="display:grid; gap:10px;">
+                            <input type="text" id="p-nombre" placeholder="Nombre">
+                            <input type="text" id="p-tel" placeholder="Teléfono">
+                            <select id="p-pref">
+                                <option value="Playa">Playa</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Romántico">Romántico</option>
+                                <option value="Aventura">Aventura</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="updateProfile()">Actualizar Mis Datos</button>
+                            <button class="btn btn-outline" onclick="logout()">Cerrar Sesión</button>
+                        </div>
+                    </div>
+                    <div class="card" style="padding:20px;">
+                        <h3 style="color:var(--primary); margin-bottom:12px;">🔔 Notificaciones Automáticas (RF-11)</h3>
+                        <div id="notifications-list" style="display:grid; gap:8px; max-height:280px; overflow-y:auto;"></div>
+                    </div>
+                </div>
+            </section>
+                    <!-- PESTAÑA OPERACIONES (Empleado y Admin; para Empleado requiere autorización) -->
+                    <section id="tab-admin" class="hidden">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+                            <h2 style="color:var(--primary);">🛠️ Gestión Operativa y Clientes</h2>
+                            <span id="role-notice" class="badge" style="font-size:12px;"></span>
+                        </div>
+                    
+                        <div class="grid-cards">
+                            <!-- Crear Destino y Paquete -->
+                            <div class="card" style="padding:18px;">
+                                <h4 style="margin-bottom:10px;">➕ Nuevo Destino y Paquete (RF-02 / RF-03)</h4>
+                                <form id="admin-dest-form" style="display:grid; gap:8px;">
+                                    <input type="number" id="ad-cupos" placeholder="Cupo total de lugares por grupo (ej. 15)" min="1" value="15" required>
+                                    <input type="number" id="ad-dias" placeholder="Duración en días" value="4" min="1" oninput="calcAdminCloseDate()"
+                                        required>
+                                    <label style="font-size:12px; font-weight:700;">Fecha de Salida del Grupo</label>
+                                    <input type="date" id="ad-fecha-inicio" onchange="calcAdminCloseDate()" required>
+                                    <label style="font-size:12px; font-weight:700;">Fecha de Regreso (Se calcula sola)</label>
+                                    <input type="date" id="ad-fecha-cierre" readonly style="background:#e2e8f0; font-weight:700;">
+
+                                    <input type="text" id="ad-nombre" placeholder="Nombre destino (ej. Los Cabos)" required>
+                                    <input type="text" id="ad-pais" placeholder="País (ej. México)" required>
+                                    <select id="ad-tipo">
+                                        <option value="Nacional">Nacional</option>
+                                        <option value="Internacional">Internacional</option>
+                                    </select>
+                                    <select id="ad-cat">
+                                        <option value="Playa">Playa</option>
+                                        <option value="Cultural">Cultural</option>
+                                        <option value="Aventura">Aventura</option>
+                                    </select>
+                                    <input type="text" id="ad-clima" placeholder="Clima (ej. Soleado 28°C)" required>
+                                    <input type="text" id="ad-desc" placeholder="Descripción breve" required>
+                                    <input type="number" id="ad-costo" placeholder="Costo base MXN" required>
+                                    <input type="number" id="ad-dias" placeholder="Duración en días" value="4" required>
+                                    <label style="font-size:12px; font-weight:700;">📷 Fotografía del Destino (Desde tu PC)</label>
+                                    <input type="file" id="ad-img-file" accept="image/*" required>
+
+                                    <input type="text" id="ad-pkg" placeholder="Título del Paquete" required>
+                                    <input type="text" id="ad-trans" placeholder="Transporte incluido" required>
+                                    <input type="text" id="ad-hotel" placeholder="Hospedaje incluido" required>
+                                    <input type="text" id="ad-alim" placeholder="Alimentación incluida" required>
+                                    <input type="text" id="ad-act" placeholder="Actividades incluidas" required>
+                                    <input type="number" id="ad-precio" placeholder="Precio Paquete Total MXN" required>
+                                    <button type="submit" class="btn btn-primary">Guardar Destino y Paquete</button>
+                                </form>
+                            </div>
+                    
+                            <!-- Cupones, Registro y Edición de Clientes -->
+                            <div class="card" style="padding:18px;">
+                                <h4 style="margin-bottom:10px;">🏷️ Crear Cupón Promocional (RF-08)</h4>
+                                <form id="admin-promo-form" style="display:grid; gap:8px; margin-bottom:16px;">
+                                    <input type="text" id="ap-cod" placeholder="Código (ej. PROMO25)" required>
+                                    <input type="text" id="ap-desc" placeholder="Descripción del descuento" required>
+                                    <input type="number" id="ap-pct" placeholder="Porcentaje descuento (ej. 25)" required>
+                                    <button type="submit" class="btn btn-accent">Guardar Cupón</button>
+                                </form>
+                    
+                                <h4 style="margin-bottom:10px;">🛡️ Registrar Nuevo Usuario</h4>
+                                <form id="admin-user-form" style="display:grid; gap:8px; margin-bottom:16px;">
+                                    <input type="text" id="au-nombre" placeholder="Nombre completo" required>
+                                    <input type="email" id="au-email" placeholder="Correo electrónico" required>
+                                    <input type="text" id="au-tel" placeholder="Teléfono">
+                                    <select id="au-rol">
+                                        <option value="cliente">Rol: Cliente</option>
+                                        <option value="empleado">Rol: Empleado</option>
+                                        <option value="admin">Rol: Administrador</option>
+                                    </select>
+                                    <input type="password" id="au-pass" placeholder="Contraseña" required>
+                                    <button type="submit" class="btn btn-primary">Guardar Usuario</button>
+                                </form>
+                    
+                                <h4 style="margin-bottom:8px;">👥 Directorio de Clientes (Editar con Autorización)</h4>
+                                <div id="admin-users-table" style="overflow-x:auto;"></div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- PESTAÑA VIAJES EN CURSO Y PENDIENTES (Admin y Empleado) -->
+                    <section id="tab-encurso" class="hidden">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+                            <h2 style="color:var(--primary);">✈️ Monitoreo de Viajes en Curso y Próximos</h2>
+                            <select id="filtro-viajes-estado" style="max-width:240px;" onchange="loadLiveTrips()">
+                                <option value="TODOS">Todos los viajes</option>
+                                <option value="ENCURSO">🟢 En Curso Hoy</option>
+                                <option value="PROXIMOS">🟡 Próximos por Salir</option>
+                                <option value="FINALIZADOS">⚪ Ya Pasaron (Finalizados)</option>
+                            </select>
+
+                        </div>
+                        <div id="live-trips-kpis" class="grid-cards" style="margin-bottom:16px;"></div>
+                        <div id="live-trips-list" class="grid-cards"></div>
+                    </section>
+                    
+                    <!-- PESTAÑA AUTORIZACIONES Y BITÁCORA DE AUDITORÍA (SOLO ADMIN) -->
+                    <section id="tab-autorizaciones" class="hidden">
+                        <h2 style="color:var(--primary); margin-bottom:6px;">✅ Centro de Autorizaciones y Auditoría</h2>
+                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">Aprueba o rechaza cambios solicitados por empleados y
+                            consulta el historial completo de quién ejecutó y autorizó cada movimiento.</p>
+                    <h3 style="font-size:15px; color:#0f4c81; margin-bottom:10px;">🏦 Transferencias SPEI por Confirmar (Comprobantes)</h3>
+                    <div id="pending-payments-list" class="grid-cards" style="margin-bottom:24px;"></div>
+
+                        <h3 style="font-size:15px; color:#b45309; margin-bottom:10px;">⏳ Solicitudes Pendientes de Autorización</h3>
+                        <div id="pending-requests-list" class="grid-cards" style="margin-bottom:24px;"></div>
+                    
+                        <h3 style="font-size:15px; color:var(--primary); margin-bottom:10px;">📜 Bitácora Histórica de Auditoría
+                            (Autorizados y Rechazados)</h3>
+                        <div style="overflow-x:auto;" id="audit-log-table"></div>
+                    </section>
+                    
+                    <!-- PESTAÑA FINANZAS EJECUTIVAS Y GRÁFICAS (SOLO ADMIN) -->
+                    <section id="tab-finanzas" class="hidden">
+                        <h2 style="color:var(--primary); margin-bottom:14px;">📈 Panel Financiero Ejecutivo y Rentabilidad</h2>
+                        <div id="finance-kpis" class="grid-cards" style="margin-bottom:20px;"></div>
+                    
+                        <div class="grid-cards" style="margin-bottom:20px;">
+                            <div class="card" style="padding:20px;">
+                                <h4 style="color:var(--primary); margin-bottom:12px;">📊 Balance General: Ingresos vs. Costos vs. Utilidad
+                                </h4>
+                                <div id="chart-balance"></div>
+                            </div>
+                            <div class="card" style="padding:20px;">
+                                <h4 style="color:var(--primary); margin-bottom:12px;">🌍 Ingresos por Destino Turístico</h4>
+                                <div id="chart-destinos"></div>
+                            </div>
+                        </div>
+                                <div class="card" style="padding:20px; margin-bottom:20px;">
+                                    <h4 style="color:var(--primary); margin-bottom:12px;">✈️ Rentabilidad, Ocupación y Ganancias por Viaje Activo</h4>
+                                    <div style="overflow-x:auto;" id="finance-trips-table"></div>
+                                </div>
+
+                        <div class="grid-cards">
+                            <div class="card" style="padding:18px;">
+                                <h4 style="margin-bottom:10px;">💸 Registrar Gasto Operativo de Agencia</h4>
+                                <form id="finance-expense-form" style="display:grid; gap:8px;">
+                                    <input type="text" id="exp-concepto" placeholder="Concepto (ej. Pago Nómina, Publicidad)" required>
+                                    <select id="exp-cat">
+                                        <option value="Operación">Operación y Proveedores</option>
+                                        <option value="Nómina">Nómina y Comisiones</option>
+                                        <option value="Marketing">Marketing y Publicidad</option>
+                                        <option value="Tecnología">Tecnología y Servidores</option>
+                                    </select>
+                                    <input type="number" id="exp-monto" placeholder="Monto en MXN" min="1" step="0.01" required>
+                                    <button type="submit" class="btn btn-primary">Registrar Gasto</button>
+                                </form>
+                            </div>
+                            <div class="card" style="padding:18px;">
+                                <h4 style="margin-bottom:10px;">🧾 Historial de Gastos Operativos</h4>
+                                <div style="overflow-x:auto;" id="expenses-table"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+                
+                <div id="universal-modal" class="modal-overlay hidden">
+                    <div class="modal-box">
+                        <div class="modal-head">
+                            <h3 id="umodal-title" style="color:var(--primary);">Título</h3>
+                            <button onclick="closeModal()"
+                                style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+                        </div>
+                        <div id="umodal-body"></div>
+                    </div>
+                </div>
+                
+                <button class="chat-fab" onclick="toggleChat()">🤖</button>
+                <div id="chat-window" class="chat-window hidden">
+                    <div
+                        style="background:var(--primary); color:white; padding:12px; font-weight:700; display:flex; justify-content:space-between;">
+                        <span>Asistente Virtual VoyageIA</span>
+                        <span style="cursor:pointer;" onclick="toggleChat()">&times;</span>
+                    </div>
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="msg-bot">¡Hola! Soy tu guía turístico con IA. Pregúntame sobre clima, visas, requisitos o destinos
+                            recomendados.</div>
+                    </div>
+                    <form id="chat-form" style="display:flex; border-top:1px solid #e2e8f0;">
+                        <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." style="border:none; border-radius:0;">
+                        <button type="submit" class="btn btn-primary" style="border-radius:0;">Enviar</button>
+                    </form>
+                </div>
+                
+                <nav class="mobile-nav">
+                    <button onclick="switchTab('catalogo')" id="mnav-catalogo" class="active"><span>🌍</span>Destinos</button>
+                    <button onclick="switchTab('ia')" id="mnav-ia"><span>🤖</span>IA/Simular</button>
+                    <button onclick="switchTab('comparador')" id="mnav-comparador"><span>⚖️</span>Comparar</button>
+                    <button onclick="switchTab('viajes')" id="mnav-viajes"><span>🎟️</span>Viajes</button>
+                    <button onclick="switchTab('cuenta')" id="mnav-cuenta"><span>👤</span>Cuenta</button>
+                    <button onclick="switchTab('admin')" id="mnav-admin" class="hidden"><span>📊</span>Admin</button>
+                </nav>
+                
+                <script src="app.js"></script>
+                </body>
+                
+                </html>
+
